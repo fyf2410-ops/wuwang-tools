@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的服务 · Wuwang Tools — 免费在线小工具与服务状态</title>
+<meta name="description" content="Wuwang Tools: free online tools (timestamp, Base64, URL encode, JSON formatter, UUID and password generator) plus a live status dashboard for my personal services. 免费在线小工具与服务状态页，全部在浏览器本地运行，不上传数据。">
+<link rel="canonical" href="https://wuwang.dpdns.org/">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#0071e3;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:48px 20px 32px}
+h1{font-size:40px;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:17px;margin:0 0 8px}
+.en{color:var(--muted);font-size:14px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:17px;margin:0 0 4px}
+.card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:64px;resize:vertical}
+.out{margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;min-height:20px}
+button{background:var(--accent);color:#fff;border:0;border-radius:980px;padding:7px 16px;font-size:14px;cursor:pointer;margin:10px 8px 0 0}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+section{margin-top:36px}
+section>h2{font-size:24px;margin:0 0 6px}
+section>p{color:var(--muted);margin:0 0 16px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#30d158;margin-right:7px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>我的服务</h1>
+<p class="sub">免费在线小工具 + 服务状态，全部在你的浏览器里本地运行，不上传任何数据。</p>
+<p class="en">Wuwang Tools — free online utilities and a live status dashboard for my personal services. Everything runs locally in your browser; nothing is uploaded.</p>
+
+<div class="grid">
+<div class="card"><h2>时间戳转换</h2><p>Unix 时间戳与日期互转，含当前时间。</p>
+<input type="text" id="ts-in" placeholder="输入时间戳（秒）">
+<button onclick="tsConvert()">转换</button><button class="ghost" onclick="tsNow()">现在</button>
+<div class="out" id="ts-out"></div></div>
+
+<div class="card"><h2>Base64 编解码</h2><p>文本与 Base64 互转，支持中文。</p>
+<textarea id="b64-in" placeholder="输入文本或 Base64"></textarea>
+<button onclick="b64(true)">编码</button><button class="ghost" onclick="b64(false)">解码</button>
+<div class="out" id="b64-out"></div></div>
+
+<div class="card"><h2>URL 编解码</h2><p>encodeURIComponent / decodeURIComponent。</p>
+<textarea id="url-in" placeholder="输入 URL 或编码串"></textarea>
+<button onclick="urlc(true)">编码</button><button class="ghost" onclick="urlc(false)">解码</button>
+<div class="out" id="url-out"></div></div>
+
+<div class="card"><h2>JSON 格式化</h2><p>校验并美化 JSON，报错指出位置。</p>
+<textarea id="json-in" placeholder='{"hello":"world"}'></textarea>
+<button onclick="jsonFmt()">格式化</button>
+<div class="out" id="json-out" style="white-space:pre-wrap"></div></div>
+
+<div class="card"><h2>UUID 生成</h2><p>随机 UUID v4，一键生成 5 个。</p>
+<button onclick="uuidGen()">生成</button>
+<div class="out" id="uuid-out" style="white-space:pre-wrap"></div></div>
+
+<div class="card"><h2>强密码生成</h2><p>16 位随机密码，本地生成不外传。</p>
+<button onclick="pwGen()">生成</button>
+<div class="out" id="pw-out"></div></div>
+
+<div class="card"><h2>字数统计</h2><p>字符、中文、单词、行数一并统计。</p>
+<textarea id="wc-in" placeholder="粘贴文本"></textarea>
+<button onclick="wc()">统计</button>
+<div class="out" id="wc-out"></div></div>
+
+<div class="card"><h2>颜色转换</h2><p>HEX 与 RGB 互转，带色块预览。</p>
+<input type="text" id="color-in" placeholder="#0071e3">
+<button onclick="colorConv()">转换</button>
+<div class="out" id="color-out"></div></div>
+</div>
+
+<section>
+<h2>服务状态</h2>
+<p><span class="dot"></span>本站运行正常。我的其他个人服务（导航与节点状态面板）目前运行在免费 Node.js 主机上，状态面板实时检测各服务是否在线；本站是它的公开入口，计划迁移到 24 小时在线的服务器上长期运行。</p>
+<p class="en">This site is online. My other personal services currently run on a free Node.js host with a live status dashboard; this page is their public home, and the plan is to move everything to an always-on server.</p>
+</section>
+
+<section>
+<h2>关于</h2>
+<p>这是我个人的小站：把日常顺手的小工具做成网页版，谁都能免费使用；同时作为我个人服务的公开主页和状态入口。工具都在本地运行，不收集、不上传你的输入。</p>
+<p class="en">A personal site with handy free tools for anyone, and the public home of my own services. All tools run locally — your input never leaves your browser.</p>
+</section>
+
+<footer>
+<p><a href="https://simafri.com/en/vps/" rel="sponsored">Powered by Simafri VPS</a></p>
+<p>© 2026 Wuwang · wuwang.dpdns.org</p>
+</footer>
+</div>
+<script>
+function set(id,v){document.getElementById(id).textContent=v}
+function tsConvert(){var v=document.getElementById('ts-in').value.trim();var n=Number(v);if(!v||isNaN(n)){set('ts-out','请输入数字时间戳');return}var d=new Date(n>1e12?n:n*1000);set('ts-out',d.toLocaleString()+' · '+d.toISOString())}
+function tsNow(){var n=Math.floor(Date.now()/1000);document.getElementById('ts-in').value=n;tsConvert()}
+function b64(enc){var v=document.getElementById('b64-in').value;try{set('b64-out',enc?btoa(unescape(encodeURIComponent(v))):decodeURIComponent(escape(atob(v.trim()))))}catch(e){set('b64-out','无法处理：'+e.message)}}
+function urlc(enc){var v=document.getElementById('url-in').value;try{set('url-out',enc?encodeURIComponent(v):decodeURIComponent(v))}catch(e){set('url-out','无法处理：'+e.message)}}
+function jsonFmt(){var v=document.getElementById('json-in').value;try{set('json-out',JSON.stringify(JSON.parse(v),null,2))}catch(e){set('json-out','JSON 无效：'+e.message)}}
+function uuidGen(){var a=[];for(var i=0;i<5;i++)a.push(crypto.randomUUID());set('uuid-out',a.join('\n'))}
+function pwGen(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';var a=new Uint32Array(16);crypto.getRandomValues(a);var s='';for(var i=0;i<16;i++)s+=c[a[i]%c.length];set('pw-out',s)}
+function wc(){var v=document.getElementById('wc-in').value;var zh=(v.match(/[\u4e00-\u9fff]/g)||[]).length;var words=(v.match(/[A-Za-z]+/g)||[]).length;var lines=v?v.split('\n').length:0;set('wc-out','字符 '+v.length+' · 中文 '+zh+' · 英文单词 '+words+' · 行 '+lines)}
+function colorConv(){var v=document.getElementById('color-in').value.trim();var m=v.match(/^#?([0-9a-f]{6})$/i);if(!m){set('color-out','请输入 6 位 HEX，如 #0071e3');return}var n=parseInt(m[1],16);var r=n>>16&255,g=n>>8&255,b=n&255;document.getElementById('color-out').innerHTML='<span style="display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;background:#'+m[1]+'"></span> #'+m[1].toLowerCase()+' · rgb('+r+', '+g+', '+b+')'}
+</script>
+</body>
+</html>

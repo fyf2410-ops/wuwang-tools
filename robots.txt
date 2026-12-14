@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wuwang.dpdns.org/sitemap.xml
